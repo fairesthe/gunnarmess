@@ -1,0 +1,230 @@
+========================================
+performance session started: 2026-11-25 21:54:41
+spike threshold: 20.0ms
+========================================
+[21:54:42] SCENE SUMMARY | 'splash' | avg fps: 150.6 (6.64ms/frame) | frames: 123 | duration: 0.82s
+    - scene_splash            : avg   2.28ms/frame (34.3%)
+    - screen_scale            : avg   1.41ms/frame (21.2%)
+    - display_flip            : avg   0.88ms/frame (13.2%)
+    - events                  : avg   0.03ms/frame ( 0.5%)
+
+[21:54:43] SCENE SUMMARY | 'title' | avg fps: 151.4 (6.60ms/frame) | frames: 106 | duration: 0.70s
+    - screen_scale            : avg   1.53ms/frame (23.2%)
+    - display_flip            : avg   1.01ms/frame (15.3%)
+    - scene_title             : avg   0.82ms/frame (12.4%)
+    - events                  : avg   0.07ms/frame ( 1.1%)
+
+[21:54:49] SCENE SUMMARY | 'player_setup' | avg fps: 151.7 (6.59ms/frame) | frames: 957 | duration: 6.31s
+    - screen_scale            : avg   1.66ms/frame (25.1%)
+    - display_flip            : avg   1.02ms/frame (15.4%)
+    - scene_player_setup      : avg   0.79ms/frame (12.0%)
+    - events                  : avg   0.06ms/frame ( 0.9%)
+
+[21:55:14] SCENE SUMMARY | 'select_checklist' | avg fps: 151.8 (6.59ms/frame) | frames: 3818 | duration: 25.15s
+    - screen_scale            : avg   1.54ms/frame (23.4%)
+    - scene_select_checklist  : avg   1.30ms/frame (19.7%)
+    - display_flip            : avg   0.97ms/frame (14.8%)
+    - events                  : avg   0.06ms/frame ( 0.9%)
+
+[21:55:16] SCENE SUMMARY | 'player_setup' | avg fps: 152.3 (6.57ms/frame) | frames: 159 | duration: 1.04s
+    - screen_scale            : avg   1.55ms/frame (23.7%)
+    - display_flip            : avg   1.01ms/frame (15.4%)
+    - scene_player_setup      : avg   0.77ms/frame (11.8%)
+    - events                  : avg   0.09ms/frame ( 1.3%)
+
+[21:55:16.022] SPIKE #1 (frame 5165): 20.6ms | context: state=controls_loading
+    - screen_scale            :   1.25ms ( 6.1%)
+    - scene_controls_loading  :   1.06ms ( 5.1%)
+    - display_flip            :   0.76ms ( 3.7%)
+    - events                  :   0.02ms ( 0.1%)
+    - other/overhead          :  17.50ms
+[21:55:19] SCENE SUMMARY | 'controls_loading' | avg fps: 151.5 (6.60ms/frame) | frames: 487 | duration: 3.21s
+    - screen_scale            : avg   1.56ms/frame (23.6%)
+    - scene_controls_loading  : avg   1.22ms/frame (18.5%)
+    - display_flip            : avg   1.02ms/frame (15.5%)
+    - events                  : avg   0.03ms/frame ( 0.5%)
+
+[21:55:19] SCENE SUMMARY | 'game' | avg fps: 131.2 (7.62ms/frame) | frames: 63 | duration: 0.48s
+    - scene_game              : avg   4.79ms/frame (62.8%)
+    - screen_scale            : avg   1.41ms/frame (18.5%)
+    - display_flip            : avg   0.86ms/frame (11.3%)
+    - minigame_render_bg      : avg   0.60ms/frame ( 7.8%)
+    - render_players          : avg   0.21ms/frame ( 2.7%)
+    - events                  : avg   0.03ms/frame ( 0.4%)
+
+[21:55:20] SCENE SUMMARY | 'pause_menu' | avg fps: 90.9 (11.00ms/frame) | frames: 1 | duration: 0.01s
+
+[21:55:21.328] SPIKE #2 (frame 5898): 33.6ms | context: state=settings, minigame=edge push
+    - scene_settings          :  18.74ms (55.8%)
+    - screen_scale            :  10.32ms (30.7%)
+    - display_flip            :   0.39ms ( 1.2%)
+    - events                  :   0.17ms ( 0.5%)
+    - other/overhead          :   3.97ms
+[21:55:22] SCENE SUMMARY | 'settings' | avg fps: 147.4 (6.78ms/frame) | frames: 289 | duration: 1.96s
+    - screen_scale            : avg   1.76ms/frame (26.0%)
+    - scene_settings          : avg   0.95ms/frame (13.9%)
+    - display_flip            : avg   0.71ms/frame (10.5%)
+    - events                  : avg   0.17ms/frame ( 2.5%)
+
+[21:55:22] SCENE SUMMARY | 'game' | avg fps: 142.9 (7.00ms/frame) | frames: 1 | duration: 0.01s
+    - minigame_render_bg      : avg   0.94ms/frame (13.4%)
+    - render_players          : avg   0.37ms/frame ( 5.2%)
+    - events                  : avg   0.02ms/frame ( 0.3%)
+
+[21:55:23] SCENE SUMMARY | 'pause_menu' | avg fps: 90.9 (11.00ms/frame) | frames: 1 | duration: 0.01s
+
+[21:55:41] SCENE SUMMARY | 'pause_menu' | avg fps: 100.0 (10.00ms/frame) | frames: 1 | duration: 0.01s
+
+[21:55:44] SCENE SUMMARY | 'settings' | avg fps: 146.9 (6.81ms/frame) | frames: 462 | duration: 3.15s
+    - screen_scale            : avg   2.08ms/frame (30.6%)
+    - scene_settings          : avg   0.88ms/frame (13.0%)
+    - display_flip            : avg   0.55ms/frame ( 8.0%)
+    - events                  : avg   0.18ms/frame ( 2.6%)
+
+[21:55:44] SCENE SUMMARY | 'game' | avg fps: 166.7 (6.00ms/frame) | frames: 1 | duration: 0.01s
+    - minigame_render_bg      : avg   0.60ms/frame (10.0%)
+    - render_players          : avg   0.47ms/frame ( 7.9%)
+    - events                  : avg   0.01ms/frame ( 0.2%)
+
+[21:56:03.484] SPIKE #3 (frame 10185): 21.1ms | context: state=game, minigame=edge push
+    - scene_game              :  11.77ms (55.7%)
+    - events                  :   5.25ms (24.8%)
+    - screen_scale            :   3.23ms (15.3%)
+    - minigame_render_bg      :   0.67ms ( 3.2%)
+    - render_players          :   0.51ms ( 2.4%)
+    - display_flip            :   0.48ms ( 2.3%)
+[21:56:11.261] SPIKE #4 (frame 10713): 21.6ms | context: state=game, minigame=edge push
+    - scene_game              :  17.52ms (81.0%)
+    - screen_scale            :   2.49ms (11.5%)
+    - render_players          :   1.13ms ( 5.2%)
+    - minigame_render_bg      :   1.12ms ( 5.2%)
+    - display_flip            :   1.05ms ( 4.9%)
+    - events                  :   0.03ms ( 0.2%)
+[21:56:13.999] SPIKE #5 (frame 10878): 20.5ms | context: state=game, minigame=edge push
+    - scene_game              :  16.15ms (78.8%)
+    - screen_scale            :   2.80ms (13.6%)
+    - display_flip            :   1.00ms ( 4.9%)
+    - render_players          :   0.87ms ( 4.2%)
+    - minigame_render_bg      :   0.70ms ( 3.4%)
+    - events                  :   0.03ms ( 0.2%)
+[21:56:27.243] SPIKE #6 (frame 11709): 20.2ms | context: state=game, minigame=edge push
+    - scene_game              :  17.41ms (86.1%)
+    - screen_scale            :   2.02ms (10.0%)
+    - minigame_render_bg      :   0.80ms ( 4.0%)
+    - render_players          :   0.76ms ( 3.8%)
+    - display_flip            :   0.45ms ( 2.2%)
+    - events                  :   0.01ms ( 0.1%)
+[21:56:27.263] SPIKE #7 (frame 11710): 20.4ms | context: state=game, minigame=edge push
+    - scene_game              :  17.36ms (85.3%)
+    - screen_scale            :   1.83ms ( 9.0%)
+    - minigame_render_bg      :   0.95ms ( 4.7%)
+    - render_players          :   0.87ms ( 4.3%)
+    - display_flip            :   0.69ms ( 3.4%)
+    - events                  :   0.02ms ( 0.1%)
+[21:56:29.877] SPIKE #8 (frame 11873): 20.8ms | context: state=game, minigame=edge push
+    - scene_game              :  16.97ms (81.5%)
+    - screen_scale            :   3.01ms (14.5%)
+    - render_players          :   1.03ms ( 5.0%)
+    - minigame_render_bg      :   0.65ms ( 3.1%)
+    - display_flip            :   0.52ms ( 2.5%)
+    - events                  :   0.01ms ( 0.1%)
+[21:56:34.503] SPIKE #9 (frame 12164): 40.6ms | context: state=game, minigame=edge push
+    - events                  :  19.31ms (47.6%)
+    - scene_game              :  14.64ms (36.1%)
+    - screen_scale            :   2.80ms ( 6.9%)
+    - minigame_render_bg      :   0.90ms ( 2.2%)
+    - render_players          :   0.61ms ( 1.5%)
+    - display_flip            :   0.46ms ( 1.1%)
+    - other/overhead          :   1.85ms
+[21:56:36.267] SPIKE #10 (frame 12272): 20.3ms | context: state=game, minigame=edge push
+    - scene_game              :  15.77ms (77.9%)
+    - screen_scale            :   3.53ms (17.4%)
+    - minigame_render_bg      :   0.93ms ( 4.6%)
+    - render_players          :   0.70ms ( 3.5%)
+    - display_flip            :   0.44ms ( 2.2%)
+    - events                  :   0.01ms ( 0.1%)
+[21:56:46.319] SPIKE #11 (frame 12909): 21.4ms | context: state=game, minigame=edge push
+    - scene_game              :  15.95ms (74.5%)
+    - screen_scale            :   3.13ms (14.6%)
+    - display_flip            :   1.43ms ( 6.7%)
+    - render_players          :   1.03ms ( 4.8%)
+    - minigame_render_bg      :   0.87ms ( 4.0%)
+    - events                  :   0.03ms ( 0.1%)
+[21:57:44.495] SPIKE #12 (frame 17017): 23.7ms | context: state=game, minigame=edge push
+    - scene_game              :  19.25ms (81.3%)
+    - screen_scale            :   2.59ms (10.9%)
+    - render_players          :   1.89ms ( 8.0%)
+    - minigame_render_bg      :   0.79ms ( 3.4%)
+    - display_flip            :   0.50ms ( 2.1%)
+    - events                  :   0.20ms ( 0.8%)
+[21:57:47.119] SPIKE #13 (frame 17179): 20.5ms | context: state=game, minigame=edge push
+    - scene_game              :  16.27ms (79.5%)
+    - screen_scale            :   2.03ms ( 9.9%)
+    - display_flip            :   1.43ms ( 7.0%)
+    - render_players          :   0.74ms ( 3.6%)
+    - minigame_render_bg      :   0.64ms ( 3.1%)
+    - events                  :   0.03ms ( 0.1%)
+[21:57:47.142] SPIKE #14 (frame 17180): 21.3ms | context: state=game, minigame=edge push
+    - scene_game              :  16.41ms (76.9%)
+    - screen_scale            :   3.58ms (16.8%)
+    - minigame_render_bg      :   0.82ms ( 3.9%)
+    - render_players          :   0.75ms ( 3.5%)
+    - display_flip            :   0.48ms ( 2.3%)
+    - events                  :   0.03ms ( 0.2%)
+[21:57:48.481] SPIKE #15 (frame 17264): 20.1ms | context: state=game, minigame=edge push
+    - scene_game              :  13.27ms (66.1%)
+    - events                  :   3.80ms (18.9%)
+    - screen_scale            :   2.10ms (10.5%)
+    - minigame_render_bg      :   0.97ms ( 4.8%)
+    - render_players          :   0.86ms ( 4.3%)
+    - display_flip            :   0.42ms ( 2.1%)
+[21:57:51.442] SPIKE #16 (frame 17454): 26.4ms | context: state=game, minigame=edge push
+    - scene_game              :  20.79ms (78.9%)
+    - screen_scale            :   4.02ms (15.2%)
+    - minigame_render_bg      :   0.96ms ( 3.6%)
+    - display_flip            :   0.87ms ( 3.3%)
+    - render_players          :   0.70ms ( 2.7%)
+    - events                  :   0.02ms ( 0.1%)
+[21:58:17.052] SPIKE #17 (frame 19757): 23.8ms | context: state=game, minigame=edge push
+    - scene_game              :  20.06ms (84.3%)
+    - screen_scale            :   2.39ms (10.0%)
+    - display_flip            :   1.00ms ( 4.2%)
+    - minigame_render_bg      :   0.68ms ( 2.8%)
+    - render_players          :   0.54ms ( 2.3%)
+    - events                  :   0.01ms ( 0.1%)
+[21:58:19.620] SPIKE #18 (frame 19987): 23.5ms | context: state=game, minigame=edge push
+    - scene_game              :  19.55ms (83.0%)
+    - screen_scale            :   2.76ms (11.7%)
+    - minigame_render_bg      :   0.89ms ( 3.8%)
+    - display_flip            :   0.84ms ( 3.6%)
+    - render_players          :   0.74ms ( 3.2%)
+    - events                  :   0.01ms ( 0.1%)
+[21:58:23.532] SPIKE #19 (frame 20335): 36.7ms | context: state=game, minigame=edge push
+    - events                  :  23.02ms (62.7%)
+    - scene_game              :   8.51ms (23.2%)
+    - screen_scale            :   1.51ms ( 4.1%)
+    - minigame_render_bg      :   0.59ms ( 1.6%)
+    - display_flip            :   0.49ms ( 1.3%)
+    - render_players          :   0.48ms ( 1.3%)
+    - other/overhead          :   2.10ms
+[21:58:44.668] SPIKE #20 (frame 22235): 21.8ms | context: state=game, minigame=edge push
+    - scene_game              :  18.99ms (87.0%)
+    - minigame_render_bg      :   5.99ms (27.4%)
+    - screen_scale            :   2.08ms ( 9.5%)
+    - render_players          :   1.27ms ( 5.8%)
+    - display_flip            :   0.47ms ( 2.2%)
+    - events                  :   0.01ms ( 0.1%)
+[21:59:19.655] SPIKE #21 (frame 25403): 21.7ms | context: state=game, minigame=edge push
+    - scene_game              :  16.28ms (75.1%)
+    - screen_scale            :   4.17ms (19.2%)
+    - render_players          :   1.04ms ( 4.8%)
+    - minigame_render_bg      :   1.01ms ( 4.7%)
+    - display_flip            :   0.89ms ( 4.1%)
+    - events                  :   0.01ms ( 0.1%)
+[21:59:19.676] SPIKE #22 (frame 25404): 20.3ms | context: state=game, minigame=edge push
+    - scene_game              :  16.85ms (82.9%)
+    - screen_scale            :   2.43ms (11.9%)
+    - render_players          :   2.12ms (10.4%)
+    - minigame_render_bg      :   1.99ms ( 9.8%)
+    - display_flip            :   0.58ms ( 2.9%)
+    - events                  :   0.02ms ( 0.1%)

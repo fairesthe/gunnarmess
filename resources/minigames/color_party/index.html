@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>color party pixel cruncher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  body {
+    background: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  h1 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-transform: lowercase;
+  }
+  .box {
+    background: #000000;
+    border: 2px solid #262626;
+    padding: 14px;
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  .swatch-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0a0a0a;
+    border: 1px solid #1f1f1f;
+    padding: 6px 8px;
+  }
+  .swatch-dot {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #333333;
+    flex-shrink: 0;
+  }
+  .swatch-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .swatch-name { color: #ffffff; }
+  .swatch-hex { color: #666666; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  label {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #a3a3a3;
+  }
+  input[type="number"], select {
+    background: #000000;
+    border: 1px solid #333333;
+    color: #ffffff;
+    padding: 6px 8px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+  input[type="file"] { display: none; }
+  .btn {
+    background: #171717;
+    color: #ffffff;
+    border: 1px solid #404040;
+    padding: 6px 14px;
+    font-family: monospace;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: lowercase;
+  }
+  .btn:hover { background: #262626; border-color: #737373; }
+  .btn-white { background: #ffffff; color: #000000; border-color: #ffffff; font-weight: bold; }
+  .btn-white:hover { background: #e5e5e5; border-color: #e5e5e5; }
+  .views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+  }
+  .view-pane {
+    flex: 1;
+    min-width: 300px;
+    background: #000000;
+    border: 1px solid #262626;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .view-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 11px;
+    color: #737373;
+  }
+  canvas {
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    border: 1px solid #171717;
+    background: #000000;
+  }
+</style>
+</head>
+<body>
+
+<h1>color party pixel cruncher</h1>
+
+<div class="box">
+  <div style="font-size: 11px; color: #737373;">14 color palette</div>
+  <div class="palette" id="palette-grid"></div>
+</div>
+
+<div class="box">
+  <div class="controls">
+    <label>preset:
+      <select id="preset">
+        <option value="240x135">240 x 135 (16:9 ultra)</option>
+        <option value="320x180">320 x 180 (16:9 small)</option>
+        <option value="480x270">480 x 270 (16:9 medium)</option>
+        <option value="640x360" selected>640 x 360 (16:9 default)</option>
+        <option value="custom">custom</option>
+      </select>
+    </label>
+    <label>w: <input type="number" id="w-input" value="640" style="width: 68px;"></label>
+    <label>h: <input type="number" id="h-input" value="360" style="width: 68px;"></label>
+
+    <label>saturation:
+      <input type="range" id="sat-slider" min="0" max="300" value="220" style="width: 100px;">
+      <span id="sat-val" style="color: #ffffff; min-width: 38px;">220%</span>
+    </label>
+
+    <label class="btn" for="file-input">upload</label>
+    <input type="file" id="file-input" accept="image/*">
+
+    <button class="btn btn-white" id="crunch-btn">crunch</button>
+
+    <label>speckle size:
+      <input type="number" id="speckle-input" value="50" min="1" max="5000" style="width: 60px;">
+    </label>
+    <button class="btn" id="clean-btn">clean</button>
+
+    <button class="btn" id="save-btn">save png</button>
+  </div>
+</div>
+
+<div class="box">
+  <div class="views">
+    <div class="view-pane">
+      <div class="view-header">
+        <span>original (paste / upload)</span>
+        <button class="btn" id="rotate-btn" style="padding: 2px 6px; font-size: 10px;">rotate 90°</button>
+      </div>
+      <canvas id="orig-canvas"></canvas>
+    </div>
+    <div class="view-pane">
+      <div class="view-header">
+        <span>crunched (14 colors)</span>
+      </div>
+      <canvas id="out-canvas"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+// --------------------
+// 14 color palette
+const palette = [
+  { name: "black", hex: "#000000" },
+  { name: "grey", hex: "#6b7280" },
+  { name: "white", hex: "#ffffff" },
+  { name: "tan", hex: "#fed7aa" },
+  { name: "brown", hex: "#78350f" },
+  { name: "red", hex: "#ef4444" },
+  { name: "orange", hex: "#f97316" },
+  { name: "yellow", hex: "#eab308" },
+  { name: "lime", hex: "#84cc16" },
+  { name: "green", hex: "#16a34a" },
+  { name: "cyan", hex: "#06b6d4" },
+  { name: "blue", hex: "#2563eb" },
+  { name: "purple", hex: "#9333ea" },
+  { name: "pink", hex: "#ec4899" }
+];
+
+const paletteGrid = document.getElementById("palette-grid");
+palette.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "swatch-card";
+  card.innerHTML = `
+    <div class="swatch-dot" style="background:${p.hex}"></div>
+    <div class="swatch-info">
+      <span class="swatch-name">${p.name}</span>
+      <span class="swatch-hex">${p.hex}</span>
+    </div>
+  `;
+  paletteGrid.appendChild(card);
+});
+
+const paletteRgb = palette.map(p => {
+  const n = parseInt(p.hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+});
+
+let loadedImg = null;
+const origCanvas = document.getElementById("orig-canvas");
+const outCanvas = document.getElementById("out-canvas");
+const origCtx = origCanvas.getContext("2d");
+const outCtx = outCanvas.getContext("2d");
+
+const wInput = document.getElementById("w-input");
+const hInput = document.getElementById("h-input");
+const preset = document.getElementById("preset");
+const fileInput = document.getElementById("file-input");
+const crunchBtn = document.getElementById("crunch-btn");
+const cleanBtn = document.getElementById("clean-btn");
+const speckleInput = document.getElementById("speckle-input");
+const saveBtn = document.getElementById("save-btn");
+const rotateBtn = document.getElementById("rotate-btn");
+const satSlider = document.getElementById("sat-slider");
+const satVal = document.getElementById("sat-val");
+
+function renderOrig() {
+  if (!loadedImg) return;
+  origCanvas.width = loadedImg.width;
+  origCanvas.height = loadedImg.height;
+  origCtx.filter = `saturate(${satSlider.value}%)`;
+  origCtx.drawImage(loadedImg, 0, 0);
+  origCtx.filter = "none";
+}
+
+satSlider.addEventListener("input", () => {
+  satVal.textContent = `${satSlider.value}%`;
+  if (loadedImg) {
+    renderOrig();
+    crunch();
+  }
+});
+
+preset.addEventListener("change", (e) => {
+  if (e.target.value !== "custom") {
+    const [w, h] = e.target.value.split("x").map(Number);
+    wInput.value = w;
+    hInput.value = h;
+    if (loadedImg) crunch();
+  }
+});
+
+[wInput, hInput].forEach(inp => {
+  inp.addEventListener("change", () => {
+    preset.value = "custom";
+    if (loadedImg) crunch();
+  });
+});
+
+function loadFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedImg = img;
+      renderOrig();
+      crunch();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+fileInput.addEventListener("change", (e) => {
+  if (e.target.files[0]) loadFile(e.target.files[0]);
+});
+
+window.addEventListener("paste", (e) => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf("image") !== -1) {
+      const f = items[i].getAsFile();
+      if (f) { loadFile(f); break; }
+    }
+  }
+});
+
+rotateBtn.addEventListener("click", () => {
+  if (!loadedImg) return;
+  const temp = document.createElement("canvas");
+  temp.width = loadedImg.height;
+  temp.height = loadedImg.width;
+  const tctx = temp.getContext("2d");
+  tctx.translate(temp.width / 2, temp.height / 2);
+  tctx.rotate(Math.PI / 2);
+  tctx.drawImage(loadedImg, -loadedImg.width / 2, -loadedImg.height / 2);
+
+  const rot = new Image();
+  rot.onload = () => {
+    loadedImg = rot;
+    renderOrig();
+    crunch();
+  };
+  rot.src = temp.toDataURL();
+});
+
+function findNearest(r, g, b) {
+  let bestDist = Infinity;
+  let best = paletteRgb[0];
+  for (let i = 0; i < paletteRgb.length; i++) {
+    const pr = paletteRgb[i][0];
+    const pg = paletteRgb[i][1];
+    const pb = paletteRgb[i][2];
+    const dr = r - pr;
+    const dg = g - pg;
+    const db = b - pb;
+    const dist = dr * dr * 0.299 + dg * dg * 0.587 + db * db * 0.114;
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = paletteRgb[i];
+    }
+  }
+  return best;
+}
+
+function crunch() {
+  if (!loadedImg) return;
+  const tw = parseInt(wInput.value) || 640;
+  const th = parseInt(hInput.value) || 360;
+
+  outCanvas.width = tw;
+  outCanvas.height = th;
+
+  // cover crop
+  const targetAspect = tw / th;
+  const srcAspect = loadedImg.width / loadedImg.height;
+  let sx = 0, sy = 0, sw = loadedImg.width, sh = loadedImg.height;
+
+  if (srcAspect > targetAspect) {
+    sw = loadedImg.height * targetAspect;
+    sx = (loadedImg.width - sw) / 2;
+  } else {
+    sh = loadedImg.width / targetAspect;
+    sy = (loadedImg.height - sh) / 2;
+  }
+
+  outCtx.imageSmoothingEnabled = true;
+  outCtx.imageSmoothingQuality = "high";
+  outCtx.filter = `saturate(${satSlider.value}%)`;
+  outCtx.drawImage(loadedImg, sx, sy, sw, sh, 0, 0, tw, th);
+  outCtx.filter = "none";
+
+  const imgData = outCtx.getImageData(0, 0, tw, th);
+  const d = imgData.data;
+
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 32) {
+      d[i + 3] = 0;
+      continue;
+    }
+    const c = findNearest(d[i], d[i + 1], d[i + 2]);
+    d[i] = c[0];
+    d[i + 1] = c[1];
+    d[i + 2] = c[2];
+    d[i + 3] = 255;
+  }
+
+  outCtx.putImageData(imgData, 0, 0);
+
+  // auto clean speckles
+  const sz = parseInt(speckleInput.value) || 50;
+  if (sz > 0) {
+    cleanSpeckles(sz);
+  }
+}
+
+// --------------------
+// clean small 1 to 3 pixel islands
+function cleanSpeckles(maxBlobSize = 50) {
+  const tw = outCanvas.width;
+  const th = outCanvas.height;
+  if (!tw || !th) return;
+
+  const imgData = outCtx.getImageData(0, 0, tw, th);
+  const d = imgData.data;
+  const total = tw * th;
+
+  // pack colors into 32bit ints for quick comparison
+  const pixels = new Uint32Array(d.buffer);
+  const visited = new Uint8Array(total);
+
+  // flood fill connected components of identical color
+  for (let idx = 0; idx < total; idx++) {
+    if (visited[idx]) continue;
+    const col = pixels[idx];
+
+    const blob = [idx];
+    visited[idx] = 1;
+    let head = 0;
+
+    while (head < blob.length) {
+      const cur = blob[head++];
+      const cx = cur % tw;
+      const cy = Math.floor(cur / tw);
+
+      const neighbors = [];
+      if (cx > 0) neighbors.push(cur - 1);
+      if (cx < tw - 1) neighbors.push(cur + 1);
+      if (cy > 0) neighbors.push(cur - tw);
+      if (cy < th - 1) neighbors.push(cur + tw);
+
+      for (let n of neighbors) {
+        if (!visited[n] && pixels[n] === col) {
+          visited[n] = 1;
+          blob.push(n);
+        }
+      }
+    }
+
+    // if blob is small enough replace with dominant neighbor color
+    if (blob.length <= maxBlobSize) {
+      const neighborCounts = new Map();
+      for (let b of blob) {
+        const bx = b % tw;
+        const by = Math.floor(b / tw);
+
+        const neighbors = [];
+        if (bx > 0) neighbors.push(b - 1);
+        if (bx < tw - 1) neighbors.push(b + 1);
+        if (by > 0) neighbors.push(b - tw);
+        if (by < th - 1) neighbors.push(b + tw);
+
+        for (let n of neighbors) {
+          const ncol = pixels[n];
+          if (ncol !== col) {
+            neighborCounts.set(ncol, (neighborCounts.get(ncol) || 0) + 1);
+          }
+        }
+      }
+
+      let bestCol = col;
+      let maxCount = 0;
+      for (let [c, count] of neighborCounts.entries()) {
+        if (count > maxCount) {
+          maxCount = count;
+          bestCol = c;
+        }
+      }
+
+      if (maxCount > 0) {
+        for (let b of blob) {
+          pixels[b] = bestCol;
+        }
+      }
+    }
+  }
+
+  outCtx.putImageData(imgData, 0, 0);
+}
+
+cleanBtn.addEventListener("click", () => {
+  const sz = parseInt(speckleInput.value) || 50;
+  cleanSpeckles(sz);
+});
+
+crunchBtn.addEventListener("click", crunch);
+
+saveBtn.addEventListener("click", () => {
+  if (!loadedImg) return;
+  const link = document.createElement("a");
+  link.download = "crunched.png";
+  link.href = outCanvas.toDataURL("image/png");
+  link.click();
+});
+</script>
+</body>
+</html>

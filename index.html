@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>gunnar mess</title>
+  <link rel="icon" type="image/png" href="./resources/icon.png">
+  <script type="importmap">
+    {
+      "imports": {
+        "pixi.js": "https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.mjs",
+        "matter-js": "https://esm.sh/matter-js@0.20.0",
+        "peerjs": "https://esm.sh/peerjs@1.5.4",
+        "howler": "https://esm.sh/howler@2.2.4",
+        "qrcode": "https://esm.sh/qrcode@1.5.4"
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'dogicapixel';
+      src: url('./resources/dogicapixel.ttf') format('truetype');
+      font-display: block;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body, html {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'dogicapixel', monospace;
+    }
+    #game-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
